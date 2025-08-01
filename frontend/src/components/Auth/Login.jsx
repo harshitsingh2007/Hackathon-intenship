@@ -6,11 +6,14 @@ import { FaRegUser } from "react-icons/fa";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { Context } from "../../main";
+import { FiEye } from "react-icons/fi";
+import { GoEyeClosed } from "react-icons/go";
 
 const Login = () => {
-  const [email, setEmail] = useState("abcd@gmail.com");
-  const [password, setPassword] = useState("12345678");
-  const [role, setRole] = useState("Employer");
+  const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState("Admin");
 
   const { isAuthorized, setIsAuthorized } = useContext(Context);
   
@@ -45,8 +48,6 @@ const Login = () => {
   return (
     
     <>
-      
-    
       <section className="authPage">
       
         <div className="container">
@@ -60,8 +61,8 @@ const Login = () => {
               <div>
                 <select value={role} onChange={(e) => setRole(e.target.value)}>
                   <option value="">Select Role</option>
-                  <option value="Employer">Employer</option>
-                  <option value="Job Seeker">Job Seeker</option>
+                  <option value="Employer">Admin</option>
+                  <option value="Job Seeker">Student</option>
                 </select>
                 <FaRegUser />
               </div>
@@ -71,7 +72,7 @@ const Login = () => {
               <div>
                 <input
                   type="email"
-                  placeholder="zk@gmail.com"
+                  placeholder="hack@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -82,7 +83,7 @@ const Login = () => {
               <label>Password</label>
               <div>
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   placeholder="Your Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
