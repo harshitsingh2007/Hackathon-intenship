@@ -34,6 +34,10 @@ app.use(
     tempFileDir: "/tmp/",
   })
 );
+app.get("/api/v1/health", (_req, res) => {
+  res.status(200).json({ status: "ok", service: "job-portal-api" });
+});
+
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/job", jobRouter);
 app.use("/api/v1/application", applicationRouter);
